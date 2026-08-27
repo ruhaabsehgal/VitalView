@@ -14,3 +14,10 @@ backend/uploads/
 
 # VS Code
 .vscode/
+
+
+.env
+__pycache__/
+*.pyc
+
+.claude
