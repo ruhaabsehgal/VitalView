@@ -148,8 +148,8 @@ adding a library would earn its cost — not before.
 The frontend talks to exactly one backend endpoint:
 
 - **`POST /upload`** — multipart `FormData` with a single `file` field
-  (see `api/uploadReport.js`). The backend saves the PDF, extracts and
-  cleans its text, sends it to Gemini, and responds with:
+  (see `api/uploadReport.js`). The backend extracts and cleans the PDF text,
+  sends it to Gemini, and responds with:
   ```json
   {
     "message": "...",
@@ -189,12 +189,12 @@ against a different backend URL is a single env var.
 
 ## Setup & running locally
 
-The backend must already be running (see `backend/`) — by default this app
-expects it at `http://localhost:8000`.
+Follow the [backend setup instructions](../README.md#backend) first. The
+frontend uses `http://localhost:8000` by default.
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev       # starts the Vite dev server at http://localhost:5173
 ```
 
@@ -220,24 +220,17 @@ to demonstrate the flow end-to-end rather than a production app:
   `useReportUpload` and `StatusBadge`'s status→color mapping are the two
   highest-value things to cover first, since they contain the only real
   logic in the app.
-- **No persistence or history.** Nothing is saved after you leave the page
-  — refreshing loses the last result. There's no backend storage to persist
-  to yet (`backend/app/main.py` writes the uploaded PDF to disk but never
-  reads it back), so adding history would require backend work too, not
-  just a frontend change.
+- **No report history.** Refreshing the page clears the result. The backend
+  processes each upload for that request and keeps no report archive.
 - **No auth.** Anyone who can reach the app can upload a report; there's no
   concept of a user or account.
 - **One file at a time, no drag-and-drop.** `ReportUploadForm` only
   supports a single-file `<input type="file">` click-to-browse.
-- **Minimal client-side validation.** The file input restricts the OS
-  picker to PDFs via `accept="application/pdf"`, but nothing stops a
-  renamed non-PDF file from being submitted — the backend would just fail
-  to extract text from it, and the user would see a generic error rather
-  than a specific "that's not a PDF" message.
+- **PDF validation.** The file picker accepts PDFs. The API checks the file
+  contents, enforces a 10 MB limit, and requires selectable text.
 - **No retry/backoff.** A failed request requires the user to manually
   re-submit; there's no automatic retry for transient network failures.
-- **CORS is hardcoded to `http://localhost:5173`** in the backend — moving
-  this to a real deployment means adding the deployed frontend's origin to
-  `backend/app/main.py`'s `CORSMiddleware` config.
+- **CORS allows local Vite origins.** For deployment, add the frontend's
+  deployed origin to `CORSMiddleware` in `backend/app/main.py`.
 - **No loading progress.** Large PDFs or a slow Gemini response just show
   an indeterminate spinner, not upload/analysis progress.

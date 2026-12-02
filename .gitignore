@@ -1,5 +1,6 @@
 # Python
 venv/
+.venv/
 __pycache__/
 *.pyc
 
@@ -15,9 +16,5 @@ backend/uploads/
 # VS Code
 .vscode/
 
-
-.env
-__pycache__/
-*.pyc
 
 .claude

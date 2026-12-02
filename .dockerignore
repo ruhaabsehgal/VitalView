@@ -1,0 +1,11 @@
+**
+!backend/requirements.txt
+!backend/app/**/*.py
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/vite.config.js
+!frontend/public/favicon.svg
+!frontend/src/**/*.js
+!frontend/src/**/*.jsx
+!frontend/src/**/*.css

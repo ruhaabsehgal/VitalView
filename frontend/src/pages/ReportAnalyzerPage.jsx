@@ -4,6 +4,7 @@ import { LoadingIndicator } from '../components/LoadingIndicator'
 import { ErrorNotice } from '../components/ErrorNotice'
 import { PatientDetailsCard } from '../components/PatientDetailsCard'
 import { LabResultsTable } from '../components/LabResultsTable'
+import { NutritionGuidance } from '../components/NutritionGuidance'
 
 export function ReportAnalyzerPage() {
   const { status, report, errorMessage, submitReport, reset } = useReportUpload()
@@ -41,6 +42,7 @@ export function ReportAnalyzerPage() {
         <div className="flex flex-col gap-4">
           <PatientDetailsCard patientDetails={report.report.patient_details} />
           <LabResultsTable labTests={report.report.laboratory_tests} />
+          <NutritionGuidance labTests={report.report.laboratory_tests} />
         </div>
       )}
 

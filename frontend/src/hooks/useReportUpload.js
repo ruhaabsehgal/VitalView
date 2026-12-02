@@ -21,9 +21,11 @@ export function useReportUpload() {
       setReport(result)
       setStatus('success')
     } catch (error) {
+      const detail = error.response?.data?.detail
       setErrorMessage(
-        error.response?.data?.detail ??
-          'Something went wrong while analyzing this report. Please try again.'
+        typeof detail === 'string'
+          ? detail
+          : 'Something went wrong while analyzing this report. Please try again.'
       )
       setStatus('error')
     }
